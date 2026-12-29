@@ -7,6 +7,7 @@ Worker (static assets only, no script).
 |---|---|
 | Arrow-Rama (Android and Wear OS puzzle game) | https://privacy.pdxfixit.com/arrowrama/ |
 | Noodle Pads (web soundboard) | https://privacy.pdxfixit.com/noodlepads/ |
+| Minefield (Android minesweeper game, for adults) | https://privacy.pdxfixit.com/minefield/ |
 
 The index at https://privacy.pdxfixit.com/ lists every app. GitHub Pages is not used. This repo was renamed from
 `arrowrama-privacy`; GitHub redirects the old name for git, but update any remote or link that still uses it.
@@ -30,19 +31,19 @@ site/verify.sh           after a deploy, checks the live site matches public/
 
 ### Change a policy
 
-1. Edit `src/<app>/policy.md` (an app's own sections; for noodlepads, isopix, arrowrama and orbit it is a copy, below), or `src/_shared/<name>.md` (text every app shares, below), and
+1. Edit `src/<app>/policy.md` (an app's own sections; for noodlepads, isopix, arrowrama, orbit and minefield it is a copy, below), or `src/_shared/<name>.md` (text every app shares, below), and
    set `updated:` in that file's front matter to the new date.
 2. Run `python3 build.py` and commit `src/` and `public/` together.
 3. Land it on `main` with `just land` (it pulls `main` first, runs `just test`, pushes). The deploy does the rest.
 
 ### A policy written in the app's repo (a copy here)
 
-Noodle Pads, Isopix, Arrow-Rama and Orbit each keep their policy beside their code, as `docs/privacy-policy.md` (the
+Noodle Pads, Isopix, Arrow-Rama, Orbit and Minefield each keep their policy beside their code, as `docs/privacy-policy.md` (the
 format below, with its `@include` lines). `src/<app>/policy.md` here is a word-for-word copy that the app's agent makes
 in the same task; nothing fetches it, and no CI link joins the repos.
 
 - In the app repo: edit `docs/privacy-policy.md`, bump `updated:`, commit it, get it on the app's `main`, then run
-  `just policy`. The recipe is the same in all four apps (only the app name differs): it finds this checkout (`$PRIVACY`,
+  `just policy`. The recipe is the same in the first four apps (only the app name differs): it finds this checkout (`$PRIVACY`,
   else `../privacy` beside the app's main checkout, else a clone in `${XDG_CACHE_HOME:-~/.cache}/privacy`) and runs its
   `tools/send.sh <app> docs/privacy-policy.md`. `--dry-run` stops after the take and shows the commit that would land.
 - `tools/send.sh <app> <policy file> [--dry-run]` (plain shell) is the one place that logic lives, as flarepress's
@@ -58,7 +59,7 @@ in the same task; nothing fetches it, and no CI link joins the repos.
   real date, is in the future (UTC), or is not later than the site copy's (the same day counts only when it is today, UTC,
   so a second edit that day goes in), and uncommitted changes here. A failed build or test puts `src/` and `public/` back
   as committed. Nothing changed: it says so and exits 0.
-- Never edit those four `policy.md` files here. Shared blocks (`src/_shared/`) are still edited here, below.
+- Never edit those five `policy.md` files here. Shared blocks (`src/_shared/`) are still edited here, below.
 - A new app: make `src/<app>/` with a first `policy.md` on purpose, then take from the app.
 
 ### Shared text
@@ -81,7 +82,7 @@ than the shared text it carries. A section only one app has stays in that app's 
 Never edit `public/<app>/index.html`, `public/index.html` or `public/_headers` by hand. The deploy runs
 `python3 build.py --check` first and fails if `public/` is not exactly what `src/` builds.
 
-A policy page has no introduction: what is true of every app (all ages, the same rules) is said once on the index, in `INDEX_NOTE` in `build.py`.
+A policy page has no introduction: what is true of the apps (no ads, no tracking, all ages unless a page says otherwise) is said once on the index, in `INDEX_NOTE` in `build.py`.
 
 ### Add an app
 

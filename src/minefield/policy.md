@@ -1,0 +1,29 @@
+---
+name: Minefield
+blurb: A minesweeper game for Android, for adults
+updated: 29 December 2026
+url: soon
+---
+# Minefield privacy policy
+
+## What Minefield collects
+
+- **Nothing.** The game sends no data to us or to anyone else. It has no ads, no accounts, no usage data and no crash reports.
+- **On your phone only:** the board you are playing, your settings and skin, and your times, wins and achievements.
+
+## What Google handles
+
+- **Android backup:** if backup is on in your phone's settings, Android copies the game's saved data to your own Google account, so a new phone can get it back. We can't see it.
+- **Google Play:** Play installs the game, and adds its own check that a copy came from Play. Google's [privacy policy](https://policies.google.com/privacy) covers what Play does.
+
+## Deleting your data
+
+- **On your phone:** clear the app's storage in Android's settings, or uninstall the game.
+- **The backup:** delete it in your Google account's backup settings.
+- **Questions or requests:** write to {contact}.
+
+## Who it is for
+
+Adults, 18 and over.
+
+@include closing

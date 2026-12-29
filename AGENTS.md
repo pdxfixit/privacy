@@ -10,17 +10,18 @@ break and that CI or a reader will catch.
   `order:` key and no way to set one. Do not reorder `public/index.html` by hand (it fails the check) and do not add an
   ordering feature. Adding an app is one `src/<app>/policy.md`; it lands in its
   alphabetical place by itself.
-- **For noodlepads, isopix, arrowrama and orbit, `src/<app>/policy.md` is a copy.** The wording is edited in the app's
+- **For noodlepads, isopix, arrowrama, orbit and minefield, `src/<app>/policy.md` is a copy.** The wording is edited in the app's
   own repo (`docs/privacy-policy.md`, with `updated:` bumped), and the agent that changes it runs the app's
   `just policy` once that change is on its `main`: the recipe runs `tools/send.sh <app> docs/privacy-policy.md` here
   (a scratch worktree of `origin/main`: `just take`, which copies the file, builds, tests and commits `src/` and
-  `public/`, then `just land`). Do not edit those four policy.md files here; the next `just policy` overwrites them.
+  `public/`, then `just land`). Do not edit those five policy.md files here; the next `just policy` overwrites them.
   `take.sh` refuses a changed text whose `updated:` is not later than the site copy's (or the same day and today, UTC),
   an app folder that does not exist and a file that is not a policy. Shared blocks (`src/_shared/`) are still edited
   here. Nothing reads another repo automatically: no pull, no token, no dispatch.
 - **Policy text is `src/<app>/policy.md`.** Text every app shares is written once in `src/_shared/<name>.md` and
   pulled in with `@include <name>`. Change shared wording there, not as a copy in each app. Never copy shared text
   into a policy.md.
+- **Minefield does not include `rules`:** it is for adults and sends no usage data, so the shared rules would be false for it. It has no `just policy` yet; run `tools/send.sh minefield <file>` or copy the file and build.
 - **Bump `updated:`** in the file you changed (a policy.md or a `_shared` file). A page shows the newest date among
   itself and its includes.
 - **Apps supply policy text only.** This repo owns the look and the generation. Do not add a page generator, a
