@@ -1,6 +1,6 @@
 ---
 name: Minefield
-blurb: A minesweeper game for Android
+blurb: A mine-clearing puzzle and adventure for Android
 updated: 29 December 2026
 url: soon
 ---
