@@ -7,7 +7,7 @@ Worker (static assets only, no script).
 |---|---|
 | Arrow-Rama (Android and Wear OS puzzle game) | https://privacy.pdxfixit.com/arrowrama/ |
 | Noodle Pads (web soundboard) | https://privacy.pdxfixit.com/noodlepads/ |
-| Minefield (Android minesweeper game) | https://privacy.pdxfixit.com/minefield/ |
+| Minefield (Android mine-clearing puzzle and adventure) | https://privacy.pdxfixit.com/minefield/ |
 
 The index at https://privacy.pdxfixit.com/ lists every app. GitHub Pages is not used. This repo was renamed from
 `arrowrama-privacy`; GitHub redirects the old name for git, but update any remote or link that still uses it.
