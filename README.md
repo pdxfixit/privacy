@@ -7,7 +7,7 @@ Worker (static assets only, no script).
 |---|---|
 | Arrow-Rama (Android and Wear OS puzzle game) | https://privacy.pdxfixit.com/arrowrama/ |
 | Noodle Pads (web soundboard) | https://privacy.pdxfixit.com/noodlepads/ |
-| Minefield (Android minesweeper game, for adults) | https://privacy.pdxfixit.com/minefield/ |
+| Minefield (Android minesweeper game) | https://privacy.pdxfixit.com/minefield/ |
 
 The index at https://privacy.pdxfixit.com/ lists every app. GitHub Pages is not used. This repo was renamed from
 `arrowrama-privacy`; GitHub redirects the old name for git, but update any remote or link that still uses it.
@@ -82,7 +82,7 @@ than the shared text it carries. A section only one app has stays in that app's 
 Never edit `public/<app>/index.html`, `public/index.html` or `public/_headers` by hand. The deploy runs
 `python3 build.py --check` first and fails if `public/` is not exactly what `src/` builds.
 
-A policy page has no introduction: what is true of the apps (no ads, no tracking, all ages unless a page says otherwise) is said once on the index, in `INDEX_NOTE` in `build.py`.
+A policy page has no introduction: what is true of every app (all ages, no ads, no tracking) is said once on the index, in `INDEX_NOTE` in `build.py`.
 
 ### Add an app
 

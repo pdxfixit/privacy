@@ -1,6 +1,6 @@
 ---
 name: Minefield
-blurb: A minesweeper game for Android, for adults
+blurb: A minesweeper game for Android
 updated: 29 December 2026
 url: soon
 ---
@@ -8,7 +8,7 @@ url: soon
 
 ## What Minefield collects
 
-- **Nothing.** The game sends no data to us or to anyone else. It has no ads, no accounts, no usage data and no crash reports.
+- **Nothing.** The game sends no data to us or to anyone else. It has no ads, no tracking, no accounts, no usage data and no crash reports.
 - **On your phone only:** the board you are playing, your settings and skin, and your times, wins and achievements.
 
 ## What Google handles
@@ -22,8 +22,8 @@ url: soon
 - **The backup:** delete it in your Google account's backup settings.
 - **Questions or requests:** write to {contact}.
 
-## Who it is for
+## Children
 
-Adults, 18 and over.
+Minefield is for children too. It collects nothing from anyone, so we hold nothing about a child. There is no chat, no way to meet or play with another person, and nothing to buy.
 
 @include closing

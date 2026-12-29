@@ -21,7 +21,7 @@ break and that CI or a reader will catch.
 - **Policy text is `src/<app>/policy.md`.** Text every app shares is written once in `src/_shared/<name>.md` and
   pulled in with `@include <name>`. Change shared wording there, not as a copy in each app. Never copy shared text
   into a policy.md.
-- **Minefield does not include `rules`:** it is for adults and sends no usage data, so the shared rules would be false for it. It has no `just policy` yet; run `tools/send.sh minefield <file>` or copy the file and build.
+- **Minefield does not include `rules`:** it sends no usage data, so the shared rules would be false for it. It has no `just policy` yet; run `tools/send.sh minefield <file>` or copy the file and build.
 - **Bump `updated:`** in the file you changed (a policy.md or a `_shared` file). A page shows the newest date among
   itself and its includes.
 - **Apps supply policy text only.** This repo owns the look and the generation. Do not add a page generator, a
