@@ -4,7 +4,7 @@ set shell := ["bash", "-uc"]
 default:
     @just --list
 
-# 🧪 public/ is exactly what src/ builds (the deploy runs the same check), and tools/take.sh, tools/send.sh and site/verify.sh behave
+# 🧪 public/ is exactly what src/ builds (the deploy runs the same check), and tools/take.sh, tools/send.sh, tools/shared.py and site/verify.sh behave
 test:
     @python3 -m unittest discover -s tests -q
     @python3 build.py --check
@@ -13,6 +13,14 @@ test:
 # 📥 Take an app's policy from its repo: copy the file to src/<app>/policy.md, build, test, commit (no push; then `just land`). TAKE_SHA, TAKE_MESSAGE.
 take app file:
     @bash tools/take.sh {{app}} {{file}}
+
+# 🔗 Which apps have not checked their code against the shared policy text as it reads now: just owed [app]
+owed *app:
+    @python3 tools/shared.py owed {{app}}
+
+# 🔗 Record that an app's code at a commit does what the shared text says (then commit apps.json): just confirm <app> <sha>
+confirm app sha:
+    @python3 tools/shared.py confirm {{app}} {{sha}}
 
 # Lands through flarepress's shared tool (tools/land.sh in the flarepress checkout beside this one,
 # else $FLAREPRESS, else a clone in ~/.cache); land.conf here says what it runs.

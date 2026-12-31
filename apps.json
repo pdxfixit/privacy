@@ -1,0 +1,30 @@
+{
+  "arrowrama": {
+    "repo": "pdxfixit/arrowrama",
+    "confirmed": {}
+  },
+  "isopix": {
+    "repo": "pdxfixit/isopix",
+    "confirmed": {}
+  },
+  "minefield": {
+    "repo": "pdxfixit/minefield",
+    "confirmed": {}
+  },
+  "noodlepads": {
+    "repo": "pdxfixit/noodlepads",
+    "confirmed": {}
+  },
+  "orbit": {
+    "repo": "pdxfixit/orbit",
+    "confirmed": {}
+  },
+  "telemetry": {
+    "repo": "pdxfixit/telemetry",
+    "shared": [
+      "rules",
+      "feedback"
+    ],
+    "confirmed": {}
+  }
+}
