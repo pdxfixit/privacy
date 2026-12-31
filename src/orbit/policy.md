@@ -10,7 +10,7 @@ url: soon
 
 ## What Orbit sends, and what it keeps
 
-- **Sent to us**, while **Share play data** is on (Settings; on to start with): every few hours, how Orbit is used. When it opens and closes, which screens and controls are used, totals for each play session (turns, touches and gestures), settings changed from and to, how fast it loads and draws, and what kind of crash happened and where, never its message. Each record carries the watch's random code, the time and time zone, and Orbit's version.
+- **Sent to us**, while **Share play data** is on (Settings; on to start with): every few hours, how Orbit is used. When it opens and closes, which screens and controls are used, totals for each play session (turns, touches and gestures), settings changed from and to, how fast it loads and draws, and what kind of crash happened and where, never its message. Each record carries the watch's random code, a random code for that visit, the time and time zone, and Orbit's version.
 - **Sent with it, about the watch:** its language, Android version, screen size and text size, and whether animations are turned off.
 - **Not sent:** your location, your name, or anything else about you.
 - **Reset all data** gives the watch a new random code, so what was sent before and after a reset can't be linked.
