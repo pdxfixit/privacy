@@ -66,8 +66,8 @@ in the same task; nothing fetches it, and no CI link joins the repos.
 
 ### When an app and its policy must agree
 
-`apps.json` lists the repos the policies depend on: each app with a page, and `telemetry`, which has no page but is
-listed for the shared text on usage data and feedback. This repo is public, so a commit or pull request here must not
+`apps.json` lists the repos the policies depend on: each app with a page, and two with none that are listed for
+the shared text on usage data and feedback: `telemetry`, and `flarepress`, whose `events/` files apps copy in. This repo is public, so a commit or pull request here must not
 describe an unreleased feature.
 
 **The app changes.** These count: data collected, stored or sent that was not before, or no longer is; who receives it;
@@ -78,7 +78,7 @@ a person deletes their data. In the same task, before the change is released:
 2. Once that is on the app's `main`, send it here with `just policy`. A cloud session that may push only its own branch
    opens a pull request here instead: `TAKE_SHA=<app sha> just take <app> <file>` on that branch commits the copy.
 3. If the change makes a shared block (`src/_shared/`) false, open a pull request here with the new shared wording and
-   hold the app's release until the owner approves it. A repo with no page, such as `telemetry`, starts at this step.
+   hold the app's release until the owner approves it. A repo with no page (`telemetry`, `flarepress`) starts at this step.
 
 **The shared text changes.** A block is a promise about code in other repos, so each of them has to check it:
 
