@@ -13,7 +13,11 @@
   },
   "isopix": {
     "repo": "pdxfixit/isopix",
-    "confirmed": {}
+    "confirmed": {
+      "rules": "0f4ad85e0d21",
+      "feedback": "efa6afcee1f6"
+    },
+    "confirmed_at": "28bb588987ec4a9f35ad720f2e102da3849035b9"
   },
   "minefield": {
     "repo": "pdxfixit/minefield",
