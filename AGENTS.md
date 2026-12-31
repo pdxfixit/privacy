@@ -34,7 +34,7 @@ break and that CI or a reader will catch.
 - **Do not add another origin, script or third-party request** (fonts, analytics, a CDN, an embed). The pages load
   nothing but their own files; the CSP in the generated `_headers` allows exactly that. The policies tell people so.
 - **Keep `SECURITY_EXPIRES` in `build.py` in the future** (`security.txt`); `build.py` warns in its last 60 days.
-- **Do not commit a stamped `public/`** (`BUILD_SHA` is replaced only inside the deploy). `just test` runs the `take.sh` and `send.sh`
+- **Do not commit a stamped `public/`** (`BUILD_SHA` is replaced only inside the deploy). `just test` runs the `take.sh`, `send.sh` and `verify.sh`
   tests and `build.py --check`; neither touches the network.
 - **Land with `just land`**, from your own branch (a worktree): flarepress's shared tool pulls `main` from GitHub first,
   cherry-picks your commits, runs `just test` (`build.py --check`), and pushes. A push deploys. Check the run (the

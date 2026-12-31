@@ -146,7 +146,8 @@ rewritten.
 
 The lower-right corner of every page shows the short commit that was deployed, linked to it on GitHub. A commit cannot
 contain its own hash, so `public/` holds the placeholder `BUILD_SHA` and the deploy runs `python3 build.py --stamp "$GITHUB_SHA"`
-on its own checkout before it uploads (`site/verify.sh` then compares the live pages with the stamped files). Never commit
+on its own checkout before it uploads (`site/verify.sh` then compares the live pages with the stamped files;
+from an unstamped checkout of the deployed commit it does the stamping itself, in a temp file). Never commit
 a stamped `public/`: `build.py --check` fails on it. To deploy by hand, stamp first.
 
 ### Preview locally
