@@ -22,6 +22,9 @@ break and that CI or a reader will catch.
   pulled in with `@include <name>`. Change shared wording there, not as a copy in each app. Never copy shared text
   into a policy.md.
 - **Minefield does not include `rules`:** it sends no usage data, so the shared rules would be false for it. It has no `just policy` yet; run `tools/send.sh minefield <file>` or copy the file and build.
+- **A shared block is a promise that other repos' code keeps.** After changing `src/_shared/`, run `just owed` and
+  tell each repo it lists: what changed, and to run the check in README, "When an app and its policy must agree".
+  Never run `just confirm` for an app whose code you have not checked. Every `src/<app>/` needs an entry in `apps.json`.
 - **Bump `updated:`** in the file you changed (a policy.md or a `_shared` file). A page shows the newest date among
   itself and its includes.
 - **Apps supply policy text only.** This repo owns the look and the generation. Do not add a page generator, a
@@ -34,7 +37,7 @@ break and that CI or a reader will catch.
 - **Do not add another origin, script or third-party request** (fonts, analytics, a CDN, an embed). The pages load
   nothing but their own files; the CSP in the generated `_headers` allows exactly that. The policies tell people so.
 - **Keep `SECURITY_EXPIRES` in `build.py` in the future** (`security.txt`); `build.py` warns in its last 60 days.
-- **Do not commit a stamped `public/`** (`BUILD_SHA` is replaced only inside the deploy). `just test` runs the `take.sh`, `send.sh` and `verify.sh`
+- **Do not commit a stamped `public/`** (`BUILD_SHA` is replaced only inside the deploy). `just test` runs the `take.sh`, `send.sh`, `shared.py` and `verify.sh`
   tests and `build.py --check`; neither touches the network.
 - **Land with `just land`**, from your own branch (a worktree): flarepress's shared tool pulls `main` from GitHub first,
   cherry-picks your commits, runs `just test` (`build.py --check`), and pushes. A push deploys. Check the run (the

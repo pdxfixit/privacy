@@ -20,9 +20,11 @@ consistent with each other and with pdxfixit.com, and no app repo needs a page g
 ```
 src/<app>/policy.md      the policy text for one app (the only thing an app changes)
 src/_shared/<name>.md    text shared by every app's policy, included with `@include <name>`
+apps.json                the repos the policies depend on, and the shared text each has confirmed
 build.py                 src/ -> public/<app>/index.html and public/index.html
 tools/send.sh            an app's `just policy` runs this: takes its policy in a scratch worktree and lands it (the one copy of that logic)
 tools/take.sh            takes an app's policy file into src/<app>/policy.md, builds, tests, commits (just take)
+tools/shared.py          which apps still have to check the shared text (just owed, just confirm)
 public/                  what is deployed: built pages, plus files kept by hand (below)
 site/wrangler.toml       the Worker and its custom domain
 site/verify.sh           after a deploy, checks the live site matches public/
@@ -60,7 +62,33 @@ in the same task; nothing fetches it, and no CI link joins the repos.
   so a second edit that day goes in), and uncommitted changes here. A failed build or test puts `src/` and `public/` back
   as committed. Nothing changed: it says so and exits 0.
 - Never edit those five `policy.md` files here. Shared blocks (`src/_shared/`) are still edited here, below.
-- A new app: make `src/<app>/` with a first `policy.md` on purpose, then take from the app.
+- A new app: make `src/<app>/` with a first `policy.md` on purpose, add it to `apps.json`, then take from the app.
+
+### When an app and its policy must agree
+
+`apps.json` lists the repos the policies depend on: each app with a page, and `telemetry`, which has no page but is
+listed for the shared text on usage data and feedback. This repo is public, so a commit or pull request here must not
+describe an unreleased feature.
+
+**The app changes.** These count: data collected, stored or sent that was not before, or no longer is; who receives it;
+how long it is kept; a default or a switch; a permission; a new third-party service or library that makes requests; how
+a person deletes their data. In the same task, before the change is released:
+
+1. Edit the app's `docs/privacy-policy.md` and bump `updated:`. The owner approves the wording.
+2. Once that is on the app's `main`, send it here with `just policy`. A cloud session that may push only its own branch
+   opens a pull request here instead: `TAKE_SHA=<app sha> just take <app> <file>` on that branch commits the copy.
+3. If the change makes a shared block (`src/_shared/`) false, open a pull request here with the new shared wording and
+   hold the app's release until the owner approves it. A repo with no page, such as `telemetry`, starts at this step.
+
+**The shared text changes.** A block is a promise about code in other repos, so each of them has to check it:
+
+1. `just owed` lists every app that has not confirmed the shared text as it reads now. Whoever changed the text tells
+   those repos' agents. A message that goes astray loses nothing: the app stays on the list.
+2. The app's agent runs `just owed <app>` on this repo's current `main`, reads the blocks it names, and checks the code
+   against every statement in them. Where they differ, the code or the text changes, and the owner decides which.
+3. When they agree, `just confirm <app> <app sha>` records it in `apps.json`; commit that and land it here.
+
+`just owed` only reports. It does not stop a deploy, because the text has to be live before an app can be asked.
 
 ### Shared text
 
@@ -86,8 +114,8 @@ A policy page has no introduction: what is true of every app (all ages, no ads, 
 
 ### Add an app
 
-Add `src/<app>/policy.md` (the folder name is the URL path: lowercase letters, digits, hyphens) and run
-`python3 build.py`. The index lists it, always alphabetically by `name:` (case ignored). There is no way to set an
+Add `src/<app>/policy.md` (the folder name is the URL path: lowercase letters, digits, hyphens), add the app to
+`apps.json`, and run `python3 build.py`. The index lists it, always alphabetically by `name:` (case ignored). There is no way to set an
 order, and a hand-reordered `public/index.html` fails the deploy's `build.py --check`.
 
 ### The policy.md format
@@ -191,7 +219,7 @@ Three files in `public/` are kept by hand and shared by every page:
   No agent holds a token.
 - To deploy by hand, from a checkout of flarepress: `just push /path/to/this/repo/site` (it uses
   `CLOUDFLARE_API_TOKEN` when set, else `wrangler login`). The workflow is the normal path.
-- The `justfile` holds `test`, `take` and `land`; there is no `site.conf`, as in pdxfixit/website: `build.py --check` and `site/verify.sh` do that work here.
+- The `justfile` holds `test`, `take`, `owed`, `confirm` and `land`; there is no `site.conf`, as in pdxfixit/website: `build.py --check` and `site/verify.sh` do that work here.
 
 ### On the owner's Mac: the flarepress registry
 
