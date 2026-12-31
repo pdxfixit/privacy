@@ -1,10 +1,10 @@
 ---
-updated: 19 October 2026
+updated: 31 December 2026
 ---
 ## The rules every app follows
 
-- **No ads, no sale, no third-party analytics.** We do not sell or share your data. No app has an advertising or analytics library.
-- **Usage data, on by default, with a switch.** Each app sends counts and timings: what was used, for how long, and what went wrong. You can turn it off in the app's settings. Off, nothing more is sent, except feedback you choose to send, in an app that has a Feedback box.
+- **No ads, no sale.** We do not sell or share your data. No app has an advertising library. No app has another company's analytics either, with one exception: on some of our web apps Cloudflare, our host, counts page views and measures how fast pages load, without cookies. The app's own page says so.
+- **Usage data, on by default, with a switch.** Each app sends counts and timings: what was used, for how long, and what went wrong. You can turn it off in the app's settings. Off, nothing more is sent, except feedback you choose to send, in an app that has a Feedback box, and Cloudflare's page counts, in a web app that has them.
 - **One random code, kept one year.** Usage data carries a random code made on your device, so we can tell one player or device from another in totals. It is not your name and is not linked to an account, phone number or advertising id. We remove the code from everything we keep one year after the event it came with.
 - **No IP address kept.** Our server sees your IP address to answer, as every server does. We never store it. We keep at most your country, which Cloudflare reads from it.
 - **Used only to make the apps work better.** We look at totals across all players: which boards are too hard, what crashes, what is slow. We never use it to profile, advertise to or contact anyone.
