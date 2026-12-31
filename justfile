@@ -4,7 +4,7 @@ set shell := ["bash", "-uc"]
 default:
     @just --list
 
-# 🧪 public/ is exactly what src/ builds (the deploy runs the same check), and tools/take.sh and tools/send.sh behave
+# 🧪 public/ is exactly what src/ builds (the deploy runs the same check), and tools/take.sh, tools/send.sh and site/verify.sh behave
 test:
     @python3 -m unittest discover -s tests -q
     @python3 build.py --check
