@@ -15,7 +15,7 @@ url: soon
 - **Not sent:** your location, your name, or anything else about you.
 - **Reset all data** gives the watch a new random code, so what was sent before and after a reset can't be linked.
 - **Your own copies:** if Android backup is on, Orbit's settings, spin counts and ring positions go into your own Google account's backup. We can't see it. The random code is left out of backups.
-- **Permissions:** vibrate. Builds that send usage data also use the internet, and check whether the watch is online, only to send it.
+- **Permissions:** vibrate. Builds that send usage data also use the internet, only to send it.
 
 ## Deleting your data
 

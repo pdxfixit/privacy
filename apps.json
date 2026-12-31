@@ -10,10 +10,10 @@
       "feedback"
     ],
     "confirmed": {
-      "rules": "ccf1a4149a51",
+      "rules": "9994e2fba0e9",
       "feedback": "efa6afcee1f6"
     },
-    "confirmed_at": "f00a1549c51c9bd0fbea9e78ad3c6aa6933fbd5c"
+    "confirmed_at": "073bc10f42d686c7e06fb486bc80fd405e78b7bf"
   },
   "isopix": {
     "repo": "pdxfixit/isopix",
