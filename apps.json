@@ -3,6 +3,14 @@
     "repo": "pdxfixit/arrowrama",
     "confirmed": {}
   },
+  "flarepress": {
+    "repo": "pdxfixit/flarepress",
+    "shared": [
+      "rules",
+      "feedback"
+    ],
+    "confirmed": {}
+  },
   "isopix": {
     "repo": "pdxfixit/isopix",
     "confirmed": {}
