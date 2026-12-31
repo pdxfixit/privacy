@@ -30,10 +30,10 @@
   "noodlepads": {
     "repo": "pdxfixit/noodlepads",
     "confirmed": {
-      "rules": "ccf1a4149a51",
+      "rules": "f9bd3484a0e9",
       "feedback": "efa6afcee1f6"
     },
-    "confirmed_at": "1e4b84bc4d7cf2f1645365d4d044c39b53efbc86"
+    "confirmed_at": "9c4edf5bf614e662c2a4a9a853100ce50b8b2eb9"
   },
   "orbit": {
     "repo": "pdxfixit/orbit",
