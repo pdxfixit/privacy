@@ -25,7 +25,11 @@
   },
   "noodlepads": {
     "repo": "pdxfixit/noodlepads",
-    "confirmed": {}
+    "confirmed": {
+      "rules": "ccf1a4149a51",
+      "feedback": "efa6afcee1f6"
+    },
+    "confirmed_at": "1e4b84bc4d7cf2f1645365d4d044c39b53efbc86"
   },
   "orbit": {
     "repo": "pdxfixit/orbit",
