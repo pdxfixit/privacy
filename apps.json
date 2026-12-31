@@ -14,10 +14,10 @@
   "isopix": {
     "repo": "pdxfixit/isopix",
     "confirmed": {
-      "rules": "ccf1a4149a51",
+      "rules": "f9bd3484a0e9",
       "feedback": "efa6afcee1f6"
     },
-    "confirmed_at": "28bb588987ec4a9f35ad720f2e102da3849035b9"
+    "confirmed_at": "6d2d40893d2b69fbdaf21c70fde69a028a97a0d3"
   },
   "minefield": {
     "repo": "pdxfixit/minefield",
