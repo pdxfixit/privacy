@@ -33,7 +33,10 @@
   },
   "orbit": {
     "repo": "pdxfixit/orbit",
-    "confirmed": {}
+    "confirmed": {
+      "rules": "ccf1a4149a51"
+    },
+    "confirmed_at": "bd3f8604bece444d0aaa697a815faad2e73ec1fe"
   },
   "telemetry": {
     "repo": "pdxfixit/telemetry",
