@@ -9,7 +9,11 @@
       "rules",
       "feedback"
     ],
-    "confirmed": {}
+    "confirmed": {
+      "rules": "ccf1a4149a51",
+      "feedback": "efa6afcee1f6"
+    },
+    "confirmed_at": "f00a1549c51c9bd0fbea9e78ad3c6aa6933fbd5c"
   },
   "isopix": {
     "repo": "pdxfixit/isopix",
