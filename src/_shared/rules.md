@@ -1,5 +1,5 @@
 ---
-updated: 31 December 2026
+updated: 1 January 2027
 ---
 ## The rules every app follows
 
@@ -19,7 +19,7 @@ updated: 31 December 2026
 - **The files our apps upload, as sent:** 30 days, while we check and convert them. Then only the converted events are kept.
 - **Usage events, without the random code:** kept for good, to compare versions over the years. The visit's code stays on them: it shows which events came from one visit, not whose visit it was.
 - **The random code on those events:** one year after the event, then removed from every copy. It lets us count players and devices within a year. Our tools remove it automatically, and fail if they find one older.
-- **Feedback you send** (Isopix and Noodle Pads): 90 days, then deleted from every copy.
+- **Feedback you send** (Isopix and Noodle Pads): deleted in the first cleanup after 90 days. Cleanups run most days but can be late. Backups and logs, if they hold a copy, may keep it longer.
 - **Cloudflare's visit counts:** we keep our copy of the daily totals for good. They hold no random code and no IP address.
 - **Your IP address:** never stored.
 

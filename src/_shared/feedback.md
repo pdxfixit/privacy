@@ -1,5 +1,5 @@
 ---
-updated: 31 December 2026
+updated: 1 January 2027
 ---
 ## Feedback you send us
 
@@ -7,4 +7,4 @@ updated: 31 December 2026
 - **Please leave out names and contact details.** We don't ask for them, and we can't write back. If a message holds them anyway, we delete that message when we read it.
 - **No IP address kept**, as for everything else.
 - **Who reads it:** only us. It waits in our own Cloudflare account until our daily copy (within a day), then lives on our own computer. It is never shared, never counted in usage totals and never used to contact anyone.
-- **Kept 90 days**, then deleted from every copy automatically.
+- **Kept 90 days**, then deleted in the first cleanup after that. Cleanups run most days but can be late. Backups and logs, if they hold a copy, may keep it longer.
